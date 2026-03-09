@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>West Brook Political Science Club</title>
+  <style>
+    :root {
+      --blue: #003f8c;
+      --red: #c8102e;
+      --light-gray: #f5f5f5;
+      --dark-gray: #333;
+      --accent: #ffd24a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--dark-gray);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      color: white;
+      padding: 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+    }
+
+    nav li {
+      margin: 0;
+    }
+
+    nav button {
+      border: 1px solid var(--blue);
+      background: #ffffff;
+      color: var(--blue);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: var(--blue);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    section {
+      display: none;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--light-gray);
+      border-radius: 0.75rem;
+      border: 1px solid #ddd;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 0.75rem;
+      color: var(--blue);
+    }
+
+    h3 {
+      margin: 1rem 0 0.5rem;
+      color: var(--red);
+    }
+
+    p {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      margin-left: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--red);
+      color: white;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header h3 {
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      background: #ffffff;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #f0f4ff;
+      color: var(--blue);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #e4ecff;
+      color: var(--blue);
+    }
+
+    .pill-year.archived {
+      background: #ffe4e4;
+      color: var(--red);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      transition: background 0.2s, opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #bbb;
+      color: #555;
+    }
+
+    .btn-small {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .muted {
+      color: #777;
+      font-size: 0.85rem;
+    }
+
+    .admin-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #111827;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .admin-bar span {
+      font-weight: 500;
+    }
+
+    .admin-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .admin-only {
+      display: none;
+    }
+
+    .admin-visible {
+      display: block !important;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .field-group label {
+      margin-bottom: 0.15rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.4rem;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid #ddd;
+      background: #ffffff;
+    }
+
+    .notice-box {
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.5rem;
+      background: #fff7e6;
+      border: 1px solid #ffe1a3;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    footer {
+      border-top: 2px solid #eee;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <!-- Simple Admin Bar -->
+  <div class="admin-bar">
+    <span>Admin Mode: <span id="admin-status">OFF</span></span>
+    <div class="admin-controls">
+      <input
+        type="password"
+        id="admin-password"
+        placeholder="Admin password"
+        style="padding: 0.25rem 0.5rem; border-radius: 0.4rem; border: 1px solid #4b5563; background: #111827; color: #e5e7eb; font-size: 0.8rem;"
+      />
+      <button class="btn btn-blue btn-small" id="admin-toggle">Toggle Admin</button>
+      <span class="muted">(Demo only: stored in browser memory, not secure)</span>
+    </div>
+  </div>
+
+  <header>
+    <div>
+      <h1>West Brook Political Science Club</h1>
+      <p>Exploring justice, democracy, and civic engagement at West Brook.</p>
+    </div>
+    <div style="text-align: right; min-width: 210px;">
+      <span class="badge">New Club</span>
+      <p class="muted" style="color: #e5e7eb; margin-top: 0.25rem;">
+        Monthly themes · Research projects · Civic action
+      </p>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><button class="tab-button active" data-target="about">About</button></li>
+      <li><button class="tab-button" data-target="themes">Monthly Themes</button></li>
+      <li><button class="tab-button" data-target="research">Research Archive</button></li>
+      <li><button class="tab-button" data-target="newsletters">Newsletter Archive</button></li>
+      <li><button class="tab-button" data-target="voter">Voter Resources</button></li>
+      <li><button class="tab-button" data-target="contact">Contacts</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about" class="active">
+      <div class="two-column">
+        <div>
+          <h2>About the Club</h2>
+          <p>
+            The West Brook Political Science Club is a student-led space for learning about public policy,
+            law, and civic engagement. We connect what happens in the classroom to what happens in our
+            community, our country, and the wider world.
+          </p>
+          <p>
+            Each semester, members explore a series of monthly themes through discussions, research
+            projects, and outreach activities. Strong projects may be submitted to higher levels of
+            academic recognition.
+          </p>
+
+          <h3>What We Do</h3>
+          <ul>
+            <li>Run theme-based meetings and guided discussions</li>
+            <li>Publish a student-produced club newsletter (digital-first)</li>
+            <li>Organize voter registration and civic engagement efforts</li>
+            <li>Support individual and club research projects</li>
+            <li>Host capstone presentations in April/May</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Year Plan Overview</h3>
+            </div>
+            <h4 style="margin-bottom: 0.25rem;">1st Semester</h4>
+            <ul>
+              <li>Run theme-based meetings and discussions</li>
+              <li>Launch club newsletter (bimonthly, one page)</li>
+              <li>Voter Registration Drive with local organizations</li>
+              <li>Community Q&amp;A or local Board Meeting visit</li>
+              <li>Begin individual and/or club research projects</li>
+            </ul>
+
+            <h4 style="margin: 0.75rem 0 0.25rem;">2nd Semester</h4>
+            <ul>
+              <li>Launch and maintain the club website</li>
+              <li>Continue newsletter, now linked and archived online</li>
+              <li>Expand outreach for the 2028 election cycle</li>
+              <li>Showcase research in April/May capstone presentations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY THEMES -->
+    <section id="themes">
+      <div class="card">
+        <div class="card-header">
+          <h2>Monthly Themes</h2>
+          <span class="muted">The club is just beginning – start fresh from this year.</span>
+        </div>
+        <p>
+          Monthly themes help guide our discussions, newsletter topics, and research projects. Admins can
+          add new themes below and organize them by academic year. Entire years can be archived or
+          unarchived without losing data.
+        </p>
+      </div>
+
+      <div class="card admin-only" id="theme-admin-panel">
+        <div class="card-header">
+          <h3>Admin: Manage Themes &amp; Years</h3>
+          <span class="muted">Only visible in Admin Mode</span>
+        </div>
+
+        <div class="two-column">
+          <div>
+            <h4 style="margin-bottom: 0.25rem;">Add Monthly Theme</h4>
+            <form id="theme-form">
+              <div class="field-group">
+                <label for="theme-year">Academic Year</label>
+                <input
+                  type="text"
+                  id="theme-year"
+                  placeholder="e.g., 2025–2026"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="theme-month">Month</label>
+                <input
+                  type="text"
+                  id="theme-month"
+                  placeholder="e.g., September"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="theme-title">Theme</label>
+                <input
+                  type="text"
+                  id="theme-title"
+                  placeholder="e.g., Justice"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="theme-focus">Focus / Topics</label>
+                <input
+                  type="text"
+                  id="theme-focus"
+                  placeholder="e.g., What is justice? Court cases, debates, etc."
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-blue btn-small">Add Theme</button>
+              <span class="muted">New themes appear below under their year.</span>
+            </form>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom: 0.25rem;">Archive / Unarchive Years</h4>
+            <p class="muted" style="margin-bottom: 0.5rem;">
+              Select any academic year to toggle between active and archived. Archived years remain on the
+              site but are hidden by default from the main themes list.
+            </p>
+            <div id="year-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Active Theme Years</h3>
+          <button class="btn btn-outline btn-small" id="toggle-archived-themes">Show Archived Years</button>
+        </div>
+        <div id="themes-display"></div>
+        <div id="archived-themes-display" style="margin-top: 1rem; display:none;"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH ARCHIVE -->
+    <section id="research">
+      <h2>Research Archive</h2>
+      <p>
+        Each member or the club completes one research project per semester. Projects connect to the
+        monthly theme and are first featured in the newsletter before being archived here on the website.
+      </p>
+
+      <h3>Accepted Forms</h3>
+      <ul>
+        <li>Written or typed papers</li>
+        <li>Interviews with important figures</li>
+        <li>Documented experiments, polls, surveys, and more</li>
+      </ul>
+
+      <p class="muted">
+        Strong projects can be submitted to higher levels of academic recognition.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Coming Soon</h3>
+        </div>
+        <p>
+          Once members complete their first round of research, this section will list projects by semester,
+          theme, and format. Admins can later extend this page to include file uploads or external links
+          (for example, Google Drive, YouTube, or PDF viewers) depending on school policies.
+        </p>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER ARCHIVE -->
+    <section id="newsletters">
+      <h2>Newsletter Archive</h2>
+      <p>
+        The club newsletter (name to be decided at the first meeting) will be published twice a month,
+        aligned with meeting cycles. Each issue will recap the current theme, highlight member work, and
+        share brief updates on local and national politics.
+      </p>
+
+      <div class="notice-box">
+        <strong>Note:</strong> No public newsletters exist yet. A private template is available only to
+        admins while the club prepares its first issue.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Public Issues</h3>
+        </div>
+        <p class="muted">Check back after our first newsletter is published.</p>
+        <div id="public-newsletters"></div>
+      </div>
+
+      <!-- Admin-only newsletter template -->
+      <div class="card admin-only" id="newsletter-admin">
+        <div class="card-header">
+          <h3>Admin: Newsletter Template</h3>
+          <span class="muted">Draft only · not visible to the public</span>
+        </div>
+
+        <p class="muted" style="margin-bottom: 0.75rem;">
+          Use this template to prepare issues. When you build a full backend later, you can connect this
+          form to actual file storage and publishing tools. For now, this stays as a planning space.
+        </p>
+
+        <form id="newsletter-form">
+          <div class="two-column">
+            <div>
+              <div class="field-group">
+                <label for="nl-title">Working Title</label>
+                <input id="nl-title" type="text" placeholder="e.g., Issue #1 – Justice at West Brook" />
+              </div>
+              <div class="field-group">
+                <label for="nl-theme">Theme Recap</label>
+                <textarea
+                  id="nl-theme"
+                  placeholder="Short summary of this meeting cycle's theme and key takeaways."
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label for="nl-spotlight">Member Spotlight</label>
+                <textarea
+                  id="nl-spotlight"
+                  placeholder="Highlight a member's project, leadership, or involvement."
+                ></textarea>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-group">
+                <label for="nl-preview">Research Preview</label>
+                <textarea
+                  id="nl-preview"
+                  placeholder="Tease one or two research projects that will be featured."
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label for="nl-news">Local/National News Brief</label>
+                <textarea
+                  id="nl-news"
+                  placeholder="Short bullet points about relevant civic or political news."
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label for="nl-media">Media Links (photos, videos, etc.)</label>
+                <textarea
+                  id="nl-media"
+                  placeholder="Paste URLs for photos, videos, graphics, or documents (one per line)."
+                ></textarea>
+                <span class="muted">
+                  This site doesn't store files yet. Host media elsewhere (school drive, YouTube, etc.) and
+                  link to it here.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-blue btn-small" id="preview-newsletter">
+            Save Draft (Local Preview)
+          </button>
+        </form>
+
+        <div id="newsletter-draft-preview" style="margin-top: 1rem;"></div>
+      </div>
+    </section>
+
+    <!-- VOTER RESOURCES -->
+    <section id="voter">
+      <h2>Voter Resources</h2>
+      <p>
+        Nonpartisan voter education is a core part of the club. We work with local organizations to help
+        eligible students register and understand how to participate in elections responsibly.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>What We Plan To Offer</h3>
+        </div>
+        <ul>
+          <li>Information on how to register to vote (state-specific)</li>
+          <li>Guides to finding polling locations and early voting options</li>
+          <li>Resources on absentee and mail-in ballots where applicable</li>
+          <li>Nonpartisan explanations of ballot measures and key offices</li>
+        </ul>
+        <p class="muted">
+          Exact links and details will be added in collaboration with approved local civic organizations and
+          in line with school policies.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contact">
+      <h2>Contacts</h2>
+      <p>
+        For questions, interest in joining, or collaboration ideas, please reach out to the club leadership
+        or faculty sponsor.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Club Leadership</h3>
+        </div>
+        <p class="muted">Specific names/emails can be added once officers are finalized.</p>
+        <ul>
+          <li>President</li>
+          <li>Vice President</li>
+          <li>Historian</li>
+          <li>Social Media Head</li>
+          <li>Faculty Sponsor</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>General Contact</h3>
+        </div>
+        <p>
+          You can add a club email here (for example: <em>wbstudentpolisci@school.org</em>) or connect this
+          page to a school-approved contact form.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      West Brook Political Science Club · Student-run | Site maintained by Social Media Head,
+      overseen by President &amp; Vice President
+    </p>
+  </footer>
+
+  <script>
+    // ------------------------
+    // Simple Tab Navigation
+    // ------------------------
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const sections = document.querySelectorAll('main section');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        sections.forEach((s) => s.classList.remove('active'));
+
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // ------------------------
+    // Admin Mode (front-end only)
+    // ------------------------
+    let isAdmin = false;
+    const adminStatus = document.getElementById('admin-status');
+    const adminPasswordInput = document.getElementById('admin-password');
+    const adminToggleBtn = document.getElementById('admin-toggle');
+    const adminOnlyEls = document.querySelectorAll('.admin-only');
+
+    // Demo password (change this before using anywhere public)
+    const DEMO_PASSWORD = 'westbrook';
+
+    function updateAdminVisibility() {
+      adminStatus.textContent = isAdmin ? 'ON' : 'OFF';
+      adminStatus.style.color = isAdmin ? '#4ade80' : '#fca5a5';
+      adminOnlyEls.forEach((el) => {
+        if (isAdmin) {
+          el.classList.add('admin-visible');
+        } else {
+          el.classList.remove('admin-visible');
+        }
+      });
+    }
+
+    adminToggleBtn.addEventListener('click', () => {
+      if (!isAdmin) {
+        // Turn ON: check password
+        if (adminPasswordInput.value === DEMO_PASSWORD) {
+          isAdmin = true;
+        } else {
+          alert('Incorrect admin password (demo).');
+          isAdmin = false;
+        }
+      } else {
+        // Turn OFF
+        isAdmin = false;
+      }
+      updateAdminVisibility();
+    });
+
+    updateAdminVisibility();
+
+    // ------------------------
+    // Monthly Themes + Year Archive Logic
+    // ------------------------
+    const themeForm = document.getElementById('theme-form');
+    const themesDisplay = document.getElementById('themes-display');
+    const archivedThemesDisplay = document.getElementById('archived-themes-display');
+    const yearList = document.getElementById('year-list');
+    const toggleArchivedThemesBtn = document.getElementById('toggle-archived-themes');
+
+    // Structure: { [year]: { archived: boolean, themes: [{month, title, focus}] } }
+    let themeData = {};
+
+    // Load from localStorage if available (so refresh doesn't wipe everything while testing)
+    try {
+      const stored = localStorage.getItem('wbpsc-theme-data');
+      if (stored) {
+        themeData = JSON.parse(stored);
+      }
+    } catch (e) {
+      console.warn('Could not parse stored theme data', e);
+    }
+
+    function saveThemeData() {
+      try {
+        localStorage.setItem('wbpsc-theme-data', JSON.stringify(themeData));
+      } catch (e) {
+        console.warn('Could not save theme data', e);
+      }
+    }
+
+    function renderThemeYears() {
+      // Clear current displays
+      themesDisplay.innerHTML = '';
+      archivedThemesDisplay.innerHTML = '';
+      yearList.innerHTML = '';
+
+      const years = Object.keys(themeData).sort();
+
+      years.forEach((year) => {
+        const yearInfo = themeData[year];
+        const isArchived = !!yearInfo.archived;
+
+        // --- Year & archive toggle list (Admin) ---
+        const yearRow = document.createElement('div');
+        yearRow.style.display = 'flex';
+        yearRow.style.justifyContent = 'space-between';
+        yearRow.style.alignItems = 'center';
+        yearRow.style.marginBottom = '0.3rem';
+
+        const label = document.createElement('span');
+        label.innerHTML = `<span class="pill-year ${
+          isArchived ? 'archived' : ''
+        }">${year}${isArchived ? ' · Archived' : ''}</span>`;
+        yearRow.appendChild(label);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'btn btn-small ' + (isArchived ? 'btn-blue' : 'btn-red');
+        toggleBtn.textContent = isArchived ? 'Unarchive Year' : 'Archive Year';
+        toggleBtn.addEventListener('click', () => {
+          themeData[year].archived = !themeData[year].archived;
+          saveThemeData();
+          renderThemeYears();
+        });
+        yearRow.appendChild(toggleBtn);
+        yearList.appendChild(yearRow);
+
+        // --- Themes Table for that year ---
+        const wrapper = document.createElement('div');
+        wrapper.className = 'card';
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+        const title = document.createElement('h3');
+        title.textContent = year + ' Themes';
+        header.appendChild(title);
+
+        const chipsContainer = document.createElement('div');
+        const statusChip = document.createElement('span');
+        statusChip.className = 'chip';
+        statusChip.textContent = isArchived ? 'Archived' : 'Active';
+        chipsContainer.appendChild(statusChip);
+        header.appendChild(chipsContainer);
+
+        wrapper.appendChild(header);
+
+        if (!yearInfo.themes || yearInfo.themes.length === 0) {
+          const p = document.createElement('p');
+          p.className = 'muted';
+          p.textContent = 'No themes have been added to this year yet.';
+          wrapper.appendChild(p);
+        } else {
+          const table = document.createElement('table');
+          const thead = document.createElement('thead');
+          thead.innerHTML = `
+            <tr>
+              <th>Month</th>
+              <th>Theme</th>
+              <th>Focus / Topics</th>
+            </tr>
+          `;
+          table.appendChild(thead);
+
+          const tbody = document.createElement('tbody');
+          yearInfo.themes.forEach((theme) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${theme.month}</td>
+              <td>${theme.title}</td>
+              <td>${theme.focus}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          wrapper.appendChild(table);
+        }
+
+        if (isArchived) {
+          archivedThemesDisplay.appendChild(wrapper);
+        } else {
+          themesDisplay.appendChild(wrapper);
+        }
+      });
+
+      if (!years.length) {
+        themesDisplay.innerHTML =
+          '<p class="muted">No themes yet. Admins can add this year\'s themes using the form above.</p>';
+      }
+    }
+
+    themeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const year = document.getElementById('theme-year').value.trim();
+      const month = document.getElementById('theme-month').value.trim();
+      const title = document.getElementById('theme-title').value.trim();
+      const focus = document.getElementById('theme-focus').value.trim();
+
+      if (!year || !month || !title || !focus) return;
+
+      if (!themeData[year]) {
+        themeData[year] = {
+          archived: false,
+          themes: [],
+        };
+      }
+
+      themeData[year].themes.push({ month, title, focus });
+      saveThemeData();
+      renderThemeYears();
+
+      themeForm.reset();
+    });
+
+    toggleArchivedThemesBtn.addEventListener('click', () => {
+      const isHidden = archivedThemesDisplay.style.display === 'none';
+      archivedThemesDisplay.style.display = isHidden ? 'block' : 'none';
+      toggleArchivedThemesBtn.textContent = isHidden
+        ? 'Hide Archived Years'
+        : 'Show Archived Years';
+    });
+
+    // Initial render
+    renderThemeYears();
+
+    // ------------------------
+    // Newsletter draft preview (admin only, local)
+    // ------------------------
+    const previewNewsletterBtn = document.getElementById('preview-newsletter');
+    const newsletterDraftPreview = document.getElementById('newsletter-draft-preview');
+
+    if (previewNewsletterBtn) {
+      previewNewsletterBtn.addEventListener('click', () => {
+        const title = document.getElementById('nl-title').value.trim();
+        const themeRecap = document.getElementById('nl-theme').value.trim();
+        const spotlight = document.getElementById('nl-spotlight').value.trim();
+        const preview = document.getElementById('nl-preview').value.trim();
+        const news = document.getElementById('nl-news').value.trim();
+        const media = document.getElementById('nl-media').value
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        if (!title && !themeRecap && !spotlight && !preview && !news && media.length === 0) {
+          alert('Please add some content to preview.');
+          return;
+        }
+
+        let html = '<h4>Draft Preview (Not Published)</h4>';
+        html += `<p class="muted">This preview only exists in your browser while Admin Mode is on.</p>`;
+
+        if (title) html += `<p><strong>Title:</strong> ${title}</p>`;
+        if (themeRecap)
+          html += `<p><strong>Theme Recap:</strong>  
+${themeRecap.replace(/\n/g, '  
+')}</p>`;
+        if (spotlight)
+          html += `<p><strong>Member Spotlight:</strong>  
+${spotlight.replace(/\n/g, '  
+')}</p>`;
+        if (preview)
+          html += `<p><strong>Research Preview:</strong>  
+${preview.replace(/\n/g, '  
+')}</p>`;
+        if (news)
+          html += `<p><strong>Local/National News Brief:</strong>  
+${news.replace(/\n/g, '  
+')}</p>`;
+        if (media.length) {
+          html += '<p><strong>Media Links:</strong></p><ul>';
+          media.forEach((url) => {
+            const safeUrl = url.replace(/"/g, '&quot;');
+            html += `<li><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
+          });
+          html += '</ul>';
+        }
+
+        newsletterDraftPreview.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
